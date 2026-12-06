@@ -1,0 +1,75 @@
+{
+  "$schema": "https://recomplauncher.com/schema/recomplauncher.json",
+  "format": 1,
+  "repo": "elpideus/AkaRedux",
+  "inputs": [
+    {
+      "id": "game",
+      "label": "Your Pocket Monsters Aka (Japan) (SGB Enhanced) .gb file, v1.0.",
+      "help": "512 KB, CRC32 13652705. Not Rev 1, not the international Pokémon Red.",
+      "formats": [
+        {
+          "type": "file",
+          "extensions": [
+            "gb"
+          ]
+        }
+      ],
+      "dumps": [
+        {
+          "name": "Japan (SGB Enhanced) v1.0",
+          "size": 524288,
+          "crc32": "13652705"
+        }
+      ]
+    }
+  ],
+  "prepare": {
+    "program": [
+      "play.sh"
+    ],
+    "args": [
+      "--prepare",
+      "--game",
+      "{input:game}",
+      "--data",
+      "{data}"
+    ],
+    "label": "Applying the English translation to your copy",
+    "done": [
+      "{data}/roms/en.gb"
+    ]
+  },
+  "start": {
+    "program": [
+      "play.sh"
+    ],
+    "args": [
+      "--data",
+      "{data}"
+    ]
+  },
+  "saves": [
+    "{data}/saves"
+  ],
+  "settings": [
+    {
+      "id": "fullscreen",
+      "label": "Screen",
+      "in": "args",
+      "choices": [
+        {
+          "label": "Window",
+          "args": []
+        },
+        {
+          "label": "Fullscreen",
+          "args": [
+            "--fullscreen"
+          ]
+        }
+      ]
+    }
+  ],
+  "name": "AkaRedux"
+}
