@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="320" viewBox="0 0 1280 320">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3b0a0f"/><stop offset="0.55" stop-color="#9b1c24"/><stop offset="1" stop-color="#e5393b"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.8" cy="0.5" r="0.6">
+      <stop offset="0" stop-color="#ffd9d0" stop-opacity="0.45"/><stop offset="1" stop-color="#ffd9d0" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1280" height="320" rx="24" fill="url(#bg)"/>
+  <rect width="1280" height="320" rx="24" fill="url(#glow)"/>
+  <g transform="translate(1030 160)" opacity="0.95">
+    <circle r="110" fill="#fff"/>
+    <path d="M-110 0a110 110 0 0 1 220 0z" fill="#d62828"/>
+    <rect x="-110" y="-9" width="220" height="18" fill="#1b1b1b"/>
+    <circle r="34" fill="#fff" stroke="#1b1b1b" stroke-width="18"/>
+  </g>
+  <text x="80" y="165" font-family="Inter,Helvetica,Arial,sans-serif" font-size="108" font-weight="800" fill="#fff" letter-spacing="-3">AkaRedux</text>
+  <text x="84" y="220" font-family="Inter,Helvetica,Arial,sans-serif" font-size="30" fill="#ffe3df">Pocket Monsters Aka, set up in one click for RecompLauncher</text>
+</svg>

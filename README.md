@@ -1,9 +1,84 @@
-# AkaRedux
+<div align="center">
+  <img src="assets/banner.svg" alt="AkaRedux" width="100%">
 
-Pocket Monsters Aka (Japan, SGB Enhanced) in English, set up for [RecompLauncher](https://recomplauncher.com).
+  <p>🔴 <b>The original Japanese Pocket Monsters Aka, ready to play in one click, with an optional English translation</b> 🎮</p>
 
-You supply your own `.gb` dump (512 KB, CRC32 `13652705`). Japanese (the original, unmodified) is the default; choose English in the game's Language setting and the launcher patches a copy. No game data is distributed, and your original file is never modified.
+  <p>
+    <a href="https://github.com/elpideus/AkaRedux/releases"><img src="https://img.shields.io/github/v/release/elpideus/AkaRedux?style=for-the-badge&color=e5393b" alt="Release"></a>
+    <a href="https://github.com/elpideus/AkaRedux/releases"><img src="https://img.shields.io/github/downloads/elpideus/AkaRedux/total?style=for-the-badge&color=f97316" alt="Downloads"></a>
+    <a href="https://github.com/elpideus/AkaRedux/stargazers"><img src="https://img.shields.io/github/stars/elpideus/AkaRedux?style=for-the-badge&color=eab308" alt="Stars"></a>
+    <a href="https://github.com/elpideus/AkaRedux/commits/main"><img src="https://img.shields.io/github/last-commit/elpideus/AkaRedux?style=for-the-badge&color=8b5cf6" alt="Last commit"></a>
+  </p>
+  <p>
+    <img src="https://img.shields.io/badge/Game_Boy-SGB_Enhanced-84cc16?style=for-the-badge&logo=nintendo&logoColor=white" alt="Game Boy">
+    <img src="https://img.shields.io/badge/Platform-Linux-0ea5e9?style=for-the-badge&logo=linux&logoColor=white" alt="Linux">
+    <img src="https://img.shields.io/badge/Works_with-RecompLauncher-22d3ee?style=for-the-badge" alt="RecompLauncher">
+  </p>
+</div>
 
-Linux only; needs Python 3 and an emulator (mGBA, or SameBoy).
+---
 
-English translation patch: rob64 (romhacking.net). All credit to the original author.
+**AkaRedux** packages *Pocket Monsters Aka* (Japan, SGB Enhanced) for [RecompLauncher](https://recomplauncher.com). 📥 Give it your own `.gb` dump once, press Play, and the game runs in [mGBA](https://mgba.io) with Super Game Boy borders and low-latency audio. 🇯🇵 Japanese is the default; 🇬🇧 an English translation is one setting away.
+
+> [!IMPORTANT]
+> **No game data is distributed.** 🛡️ You supply your own legally obtained ROM. Your original file is verified and never modified. The English option is applied to a *copy* on your machine.
+
+---
+
+## ✨ Features
+
+- **🎮 One-click setup** — Drop in your `.gb`, it is checked and set up by RecompLauncher
+- **🇯🇵 Original by default** — Plays your untouched Japanese ROM
+- **🇬🇧 English on demand** — Pick *English (translation)* under Game Settings → Language; the patch is built on first play and cached
+- **🖼️ SGB borders** — Super Game Boy borders enabled out of the box
+- **🔊 Smooth audio** — Audio buffering tuned to avoid crackle and lag
+- **🪟 Window or fullscreen** — Switch from the game's page
+- **💾 Saves handled for you** — Backed up and synced by RecompLauncher; each language keeps its own save
+- **🔍 Safe verification** — Only the exact v1.0 dump is accepted
+
+---
+
+## 📦 What you need
+
+| | |
+| --- | --- |
+| **🕹️ ROM** | *Pocket Monsters - Aka (Japan) (SGB Enhanced).gb* — 512 KB, CRC32 `13652705` |
+| **🚀 Launcher** | [RecompLauncher](https://recomplauncher.com) |
+| **🖥️ Emulator** | [mGBA](https://mgba.io) (`mgba-qt`), or SameBoy |
+| **🐍 Runtime** | Python 3 |
+| **🐧 OS** | Linux |
+
+---
+
+## 🚀 How to play
+
+1. 📥 Install **AkaRedux** in RecompLauncher
+2. 🗂️ Drop your `.gb` on the setup screen (Easy Setup checks it)
+3. 🌐 Optional: *Game Settings → Language* → **English (translation)**
+4. ▶️ Press **Play**
+
+Install mGBA first if you don't have it: `sudo pacman -S mgba-qt` · `sudo apt install mgba-qt` · or the `io.mgba.mGBA` Flatpak.
+
+---
+
+## 🧩 How it works
+
+```text
+your .gb ──► CRC32 + size check ──► stored as a copy in the game's data folder
+                                        │
+                  Japanese ─────────────┴──► plays the copy as it is
+                  English  ──► BPS patch applied once ──► cached en.gb
+```
+
+Patching is a small built-in BPS applier (`lib/bps.py`) that verifies source, patch and result checksums.
+
+---
+
+## 🙏 Credits
+
+- 🇬🇧 English translation patch by **rob64** (romhacking.net) — all credit to the original author
+- 🎮 Emulation by [mGBA](https://mgba.io)
+- 🚀 [RecompLauncher](https://recomplauncher.com) by elripalda
+
+> [!NOTE]
+> *Pocket Monsters* and *Pokémon* are trademarks of Nintendo, Creatures Inc. and GAME FREAK inc. This project is an unofficial fan setup and is not affiliated with them.
