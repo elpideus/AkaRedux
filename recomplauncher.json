@@ -35,9 +35,9 @@
       "--data",
       "{data}"
     ],
-    "label": "Applying the English translation to your copy",
+    "label": "Checking your copy",
     "done": [
-      "{data}/roms/en.gb"
+      "{data}/original.gb"
     ]
   },
   "start": {
@@ -53,6 +53,28 @@
     "{data}/saves"
   ],
   "settings": [
+    {
+      "id": "language",
+      "label": "Language",
+      "in": "args",
+      "help": "Japanese is the original game. English applies a translation patch to your copy when you first play it. Each language keeps its own save.",
+      "choices": [
+        {
+          "label": "Japanese (original)",
+          "args": [
+            "--lang",
+            "ja"
+          ]
+        },
+        {
+          "label": "English (translation)",
+          "args": [
+            "--lang",
+            "en"
+          ]
+        }
+      ]
+    },
     {
       "id": "fullscreen",
       "label": "Screen",

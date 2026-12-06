@@ -43,7 +43,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--prepare", action="store_true")
     ap.add_argument("--game"); ap.add_argument("--data", required=True)
-    ap.add_argument("--lang", default="en")
+    ap.add_argument("--lang", default="ja")
     ap.add_argument("--fullscreen", action="store_true")
     a = ap.parse_args()
     data = a.data
@@ -52,15 +52,15 @@ def main():
         # remember the verified copy so Play can rebuild without asking again
         os.makedirs(data, exist_ok=True)
         shutil.copyfile(a.game, os.path.join(data, "original.gb"))
-        langs = list(patches())
-        for i, l in enumerate(langs):
-            print(f"progress {i/len(langs):.2f} Building {l}", flush=True)
-            build(l, rom, data)
         print("progress 1 Done"); return
-    lang = a.lang if a.lang in patches() else "en"
-    out = os.path.join(data, "roms", lang + ".gb")
-    if not os.path.exists(out):
-        out = build(lang, read_rom(os.path.join(data, "original.gb")), data)
+    lang = a.lang if a.lang in patches() else "ja"
+    orig = os.path.join(data, "original.gb")
+    if lang == "ja":
+        out = orig  # untouched original Japanese game
+    else:
+        out = os.path.join(data, "roms", lang + ".gb")
+        if not os.path.exists(out):
+            out = build(lang, read_rom(orig), data)
     emu = find_emulator()
     if not emu:
         print("No Game Boy emulator found. Install mGBA (e.g. `sudo pacman -S mgba-qt`, "
