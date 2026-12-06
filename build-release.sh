@@ -5,7 +5,7 @@ v=${1:?usage: build-release.sh 1.0.0}
 cd "$(dirname "$0")"
 n=AkaRedux-v$v-Linux-x64
 rm -rf "/tmp/$n" && mkdir "/tmp/$n"
-cp -r play.sh play.py lib patches recomplauncher.json "/tmp/$n/"
+cp -r akaredux play.sh play.py lib patches recomplauncher.json "/tmp/$n/"
 find "/tmp/$n" -name __pycache__ -prune -exec rm -rf {} +
 tar -C /tmp -czf "$n.tar.gz" "$n"
 echo "built $n.tar.gz"

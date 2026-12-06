@@ -1,0 +1,4 @@
+#!/bin/sh
+# Standalone launcher: ./akaredux --rom "Pocket Monsters - Aka (Japan) (SGB Enhanced).gb" [--lang en] [--fullscreen] [--output patched.gb]
+d=$(dirname "$(readlink -f "$0")")
+exec python3 -I "$d/play.py" "$@"

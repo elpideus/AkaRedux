@@ -61,6 +61,27 @@ Install mGBA first if you don't have it: `sudo pacman -S mgba-qt` · `sudo apt i
 
 ---
 
+## 🖥️ Without RecompLauncher
+
+No launcher needed. 🐧 Clone the repo (or download the release archive) and run:
+
+```sh
+git clone https://github.com/elpideus/AkaRedux && cd AkaRedux
+
+# play Japanese (original)
+./akaredux --rom "Pocket Monsters - Aka (Japan) (SGB Enhanced).gb"
+
+# play English (translation)
+./akaredux --rom "Pocket Monsters - Aka (Japan) (SGB Enhanced).gb" --lang en --fullscreen
+
+# only make a patched ROM to use in any emulator or flashcart
+./akaredux --rom "Pocket Monsters - Aka (Japan) (SGB Enhanced).gb" --lang en --output "Aka - English.gb"
+```
+
+Needs Python 3 (and mGBA or SameBoy for playing). `python3 play.py ...` works too, and so does Windows/macOS for `--output`. Your ROM is verified first and never modified; files are kept under `~/.local/share/AkaRedux` (change it with `--data`).
+
+---
+
 ## 🧩 How it works
 
 ```text

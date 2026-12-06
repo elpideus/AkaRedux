@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""AkaRedux: setup (--prepare) and play (--lang)."""
+"""AkaRedux. Standalone: play.py --rom Aka.gb [--lang en] [--output out.gb]. RecompLauncher uses --prepare/--data."""
 import argparse, os, shutil, subprocess, sys, zlib
 here = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(here, "lib"))
@@ -42,11 +42,19 @@ def find_emulator():
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--prepare", action="store_true")
-    ap.add_argument("--game"); ap.add_argument("--data", required=True)
+    ap.add_argument("--game", "--rom", dest="game", help="your Aka .gb (standalone use)")
+    ap.add_argument("--data", help="data folder (default: per-user AkaRedux folder)")
+    ap.add_argument("--output", help="only write the (patched) ROM here, do not launch")
     ap.add_argument("--lang", default="ja")
     ap.add_argument("--fullscreen", action="store_true")
     a = ap.parse_args()
-    data = a.data
+    standalone = not a.prepare and a.game
+    data = a.data or os.path.join(os.environ.get("XDG_DATA_HOME") or
+        (os.path.join(os.environ.get("APPDATA", os.path.expanduser("~")), "AkaRedux") if os.name == "nt"
+         else os.path.expanduser("~/.local/share")), "AkaRedux") if not a.data else a.data
+    if standalone:
+        read_rom(a.game); os.makedirs(data, exist_ok=True)
+        shutil.copyfile(a.game, os.path.join(data, "original.gb"))
     if a.prepare:
         rom = read_rom(a.game)
         # remember the verified copy so Play can rebuild without asking again
@@ -61,6 +69,8 @@ def main():
         out = os.path.join(data, "roms", lang + ".gb")
         if not os.path.exists(out):
             out = build(lang, read_rom(orig), data)
+    if a.output:
+        shutil.copyfile(out, a.output); print("Wrote", a.output); return
     emu = find_emulator()
     if not emu:
         print("No Game Boy emulator found. Install mGBA (e.g. `sudo pacman -S mgba-qt`, "
